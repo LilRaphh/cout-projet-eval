@@ -7,7 +7,7 @@ def render_sidebar():
     with st.sidebar:
         st.markdown("""
         <div class="sidebar-logo">
-            <div class="sidebar-logo-title">📦 AMAZON</div>
+            <div class="sidebar-logo-title">📚 BOOK ONE</div>
             <div class="sidebar-logo-sub">Budget Dashboard</div>
         </div>
         """, unsafe_allow_html=True)
@@ -27,15 +27,15 @@ def render_sidebar():
             total_tasks  = sum(d["tasks_done"]   for d in PHASES.values())
             pct_budget   = round(total_real / total_budget * 100, 1)
             st.markdown(f"""
-            <div style="font-size:0.75rem; color:#64748b; line-height:2;">
-                <div style="color:#94a3b8; font-weight:600; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">Synthèse projet</div>
+            <div style="font-size:0.75rem; color:#9c8b6e; line-height:2;">
+                <div style="color:#b8a48a; font-weight:600; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">Synthèse projet</div>
                 <div>💼 Budget total : <b style='color:#f0f4f8'>{fmt_eur(total_budget)}</b></div>
                 <div>💸 Coût réel    : <b style='color:#f0f4f8'>{fmt_eur(total_real)}</b></div>
                 <div>✅ Tâches réalisées : <b style='color:#f0f4f8'>{total_tasks}</b></div>
             </div>
             """, unsafe_allow_html=True)
             st.markdown(f"**Consommation globale · {pct_budget}%**")
-            st.markdown(progress_bar(pct_budget, "#f97316", 6), unsafe_allow_html=True)
+            st.markdown(progress_bar(pct_budget, "#c89b3c", 6), unsafe_allow_html=True)
             phase_key = list(PHASES.keys())[0]
             data = PHASES[phase_key]
         else:
@@ -50,7 +50,7 @@ def render_sidebar():
 
             st.markdown("---")
             st.markdown(f"""
-            <div style="font-size:0.75rem; color:#64748b; line-height:2;">
+            <div style="font-size:0.75rem; color:#9c8b6e; line-height:2;">
                 <div>📅 {data['date_range'][0]} → {data['date_range'][1]}</div>
                 <div>💼 Budget total : <b style='color:#f0f4f8'>{fmt_eur(data['budget_total'])}</b></div>
                 <div>👥 Budget RH    : <b style='color:#f0f4f8'>{fmt_eur(data['budget_rh'])}</b></div>
@@ -58,6 +58,6 @@ def render_sidebar():
             </div>
             """, unsafe_allow_html=True)
             st.markdown(f"**Consommation budgétaire · {pct_budget}%**")
-            st.markdown(progress_bar(pct_budget, "#f97316", 6), unsafe_allow_html=True)
+            st.markdown(progress_bar(pct_budget, "#c89b3c", 6), unsafe_allow_html=True)
 
     return phase_key, theme, data

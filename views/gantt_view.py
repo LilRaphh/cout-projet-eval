@@ -79,14 +79,14 @@ def _build_gantt(tasks, schedule, critical, durations, resources_map, start_date
                 color=color,
                 opacity=1.0 if is_crit else 0.55,
                 line=dict(
-                    color="#ef4444" if is_crit else "rgba(255,255,255,0.06)",
+                    color="#c0392b" if is_crit else "rgba(255,255,255,0.06)",
                     width=2.5 if is_crit else 0.8,
                 ),
             ),
             text=[f"{dur}j"] if dur_ms >= 2 * 24 * 3600 * 1000 else [""],
             textposition="inside",
             insidetextanchor="middle",
-            textfont=dict(color="#ffffff", size=10, family="DM Sans"),
+            textfont=dict(color="#ffffff", size=10, family="Lora, Georgia, serif"),
             hovertemplate=(
                 f"<b>#{tid:02d} {task['name']}</b><br>"
                 f"Ressource : {res} · {RESOURCES[res]['type']}<br>"
@@ -102,44 +102,44 @@ def _build_gantt(tasks, schedule, critical, durations, resources_map, start_date
     start_iso = project_start_ts.isoformat()
     fig.add_shape(type="line", x0=start_iso, x1=start_iso, y0=0, y1=1,
                   xref="x", yref="paper",
-                  line=dict(color="#3b82f6", width=1.5, dash="dash"))
+                  line=dict(color="#4a6fa5", width=1.5, dash="dash"))
     fig.add_annotation(x=start_iso, y=1, xref="x", yref="paper",
                        text=" Démarrage", showarrow=False,
-                       font=dict(color="#3b82f6", size=10),
+                       font=dict(color="#4a6fa5", size=10),
                        xanchor="left", yanchor="bottom")
 
     # Delivery line
     end_iso = pd.Timestamp(last_ef).isoformat()
     fig.add_shape(type="line", x0=end_iso, x1=end_iso, y0=0, y1=1,
                   xref="x", yref="paper",
-                  line=dict(color="#22c55e", width=1.5, dash="dash"))
+                  line=dict(color="#3d7a5c", width=1.5, dash="dash"))
     fig.add_annotation(x=end_iso, y=1, xref="x", yref="paper",
                        text=" Livraison ", showarrow=False,
-                       font=dict(color="#22c55e", size=10),
+                       font=dict(color="#3d7a5c", size=10),
                        xanchor="right", yanchor="bottom")
 
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="DM Sans", color="#64748b", size=11),
+        font=dict(family="Lora, Georgia, serif", color="#9c8b6e", size=11),
         height=max(580, len(tasks) * 26 + 80),
         barmode="overlay",
         margin=dict(l=10, r=20, t=55, b=20),
         xaxis=dict(
             type="date",
             range=[x_min.isoformat(), x_max.isoformat()],   # ← project range only
-            gridcolor="#1a2236", linecolor="#1a2236",
-            tickcolor="#64748b", tickformat="%d %b %Y",
+            gridcolor="#26200f", linecolor="#26200f",
+            tickcolor="#9c8b6e", tickformat="%d %b %Y",
             tickfont=dict(size=10),
         ),
         yaxis=dict(
-            gridcolor="#1a2236", linecolor="#1a2236",
+            gridcolor="#26200f", linecolor="#26200f",
             autorange="reversed",
-            tickfont=dict(size=10.5, color="#94a3b8"),
+            tickfont=dict(size=10.5, color="#b8a48a"),
         ),
         legend=dict(
             orientation="h", y=1.05, x=0,
-            font=dict(color="#94a3b8", size=11),
+            font=dict(color="#b8a48a", size=11),
             bgcolor="rgba(0,0,0,0)", traceorder="normal",
         ),
     )
@@ -158,7 +158,7 @@ def render_gantt() -> None:
         with col_date:
             st.markdown(
                 '<div style="font-size:0.72rem;text-transform:uppercase;'
-                'letter-spacing:0.1em;color:#64748b;margin-bottom:6px;">Date de démarrage</div>',
+                'letter-spacing:0.1em;color:#9c8b6e;margin-bottom:6px;">Date de démarrage</div>',
                 unsafe_allow_html=True,
             )
             # Lire la valeur du widget → mettre à jour session state dans la foulée
@@ -178,7 +178,7 @@ def render_gantt() -> None:
         with col_tjm:
             st.markdown(
                 '<div style="font-size:0.72rem;text-transform:uppercase;'
-                'letter-spacing:0.1em;color:#64748b;margin-bottom:6px;">TJM par ressource (€/jour)</div>',
+                'letter-spacing:0.1em;color:#9c8b6e;margin-bottom:6px;">TJM par ressource (€/jour)</div>',
                 unsafe_allow_html=True,
             )
             tjm_cols = st.columns(len(RESOURCES))
@@ -190,7 +190,7 @@ def render_gantt() -> None:
                         f'font-size:0.65rem;font-weight:600;">{res_info["type"]}</span>'
                     )
                     st.markdown(
-                        f'<div style="font-size:0.75rem;color:#94a3b8;margin-bottom:2px;">'
+                        f'<div style="font-size:0.75rem;color:#b8a48a;margin-bottom:2px;">'
                         f'{res_name.split()[0]} {badge}</div>',
                         unsafe_allow_html=True,
                     )
@@ -222,7 +222,7 @@ def render_gantt() -> None:
     weeks        = round(project_days / 5, 1)
 
     # ── ÉTAPE 4 : KPIs
-    st.markdown(section_title("🗓️ Gantt — Beta Amazon Mobile", "#3b82f6"), unsafe_allow_html=True)
+    st.markdown(section_title("🗓️ Gantt — BookOne MVP", "#4a6fa5"), unsafe_allow_html=True)
 
     c1, c2, c3, c4, c5 = st.columns(5)
     with c1:
@@ -230,14 +230,14 @@ def render_gantt() -> None:
             "Durée projet", f"{project_days}j",
             delta_text=f"≈ {weeks} semaines",
             delta_type="pos" if project_days <= 55 else "neg",
-            accent="#3b82f6", pct=min(project_days / 80 * 100, 100),
+            accent="#4a6fa5", pct=min(project_days / 80 * 100, 100),
             sub=f"Livraison : {project_end.strftime('%d/%m/%Y')}",
         ), unsafe_allow_html=True)
     with c2:
         st.markdown(kpi_card(
             "Jours / homme", f"{total_jh}j",
-            delta_text=f"5 ressources · {len(TASKS)} tâches",
-            delta_type="neu", accent="#a855f7",
+            delta_text=f"4 ressources · {len(TASKS)} tâches",
+            delta_type="neu", accent="#7d5a8a",
             pct=min(total_jh / 200 * 100, 100),
             sub=f"Moy. {round(total_jh/len(TASKS),1)} j/tâche",
         ), unsafe_allow_html=True)
@@ -245,7 +245,7 @@ def render_gantt() -> None:
         st.markdown(kpi_card(
             "Budget RH estimé", fmt_eur(total_cost),
             delta_text="TJMs × durées affectées",
-            delta_type="neu", accent="#f97316",
+            delta_type="neu", accent="#c89b3c",
             sub="Hors charges patronales",
         ), unsafe_allow_html=True)
     with c4:
@@ -253,7 +253,7 @@ def render_gantt() -> None:
         st.markdown(kpi_card(
             "Chemin critique", f"{n_crit} tâches",
             delta_text="Marge nulle — risque max",
-            delta_type="neg", accent="#ef4444",
+            delta_type="neg", accent="#c0392b",
             pct=round(n_crit / len(TASKS) * 100),
             sub="⚡ = tâche critique",
         ), unsafe_allow_html=True)
@@ -267,14 +267,14 @@ def render_gantt() -> None:
             "Coût Freelance", fmt_eur(freelance_cost),
             delta_text=f"{pct_fl}% du budget total",
             delta_type="neg" if pct_fl > 60 else "neu",
-            accent="#f97316", pct=pct_fl,
+            accent="#c89b3c", pct=pct_fl,
             sub=f"TJM actuel : {tjms['Freelance Backend']} €/j",
         ), unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ── ÉTAPE 5 : Gantt
-    st.markdown(section_title("Diagramme de Gantt", "#3b82f6"), unsafe_allow_html=True)
+    st.markdown(section_title("Diagramme de Gantt", "#4a6fa5"), unsafe_allow_html=True)
 
     col_leg1, col_leg2 = st.columns(2)
     with col_leg1:
@@ -290,18 +290,18 @@ def render_gantt() -> None:
             f'font-size:0.68rem;font-weight:600;margin-right:4px;">{c}</span>'
             for c in CATEGORY_ORDER
         )
-        st.markdown(f'<div style="padding:0.55rem 0;font-size:0.75rem;color:#64748b;">{badges}</div>',
+        st.markdown(f'<div style="padding:0.55rem 0;font-size:0.75rem;color:#9c8b6e;">{badges}</div>',
                     unsafe_allow_html=True)
 
     fig = _build_gantt(TASKS, schedule, critical, durations, resources_map, start_date)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ── ÉTAPE 6 : éditeur tâches + graphiques
     st.markdown("<br>", unsafe_allow_html=True)
     col_edit, col_charts = st.columns([3, 2])
 
     with col_edit:
-        st.markdown(section_title("✏️ Modifier les tâches", "#f59e0b"), unsafe_allow_html=True)
+        st.markdown(section_title("✏️ Modifier les tâches", "#c89b3c"), unsafe_allow_html=True)
         st.markdown(
             '<div class="info-box" style="background:rgba(245,158,11,0.08);'
             'border-color:rgba(245,158,11,0.25);color:#fcd34d;">'
@@ -344,7 +344,7 @@ def render_gantt() -> None:
                         "Coût (€)", disabled=True, format="%d €", width="small"),
                 },
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
                 num_rows="fixed",
             )
             # Propager les modifications dans session state (Streamlit rerun auto ensuite)
@@ -355,7 +355,7 @@ def render_gantt() -> None:
                 st.session_state.task_lag[tid] = int(row["Délai (j)"])
 
         except AttributeError:
-            st.dataframe(df_edit, use_container_width=True, hide_index=True)
+            st.dataframe(df_edit, width="stretch", hide_index=True)
             st.caption("Mettez à jour Streamlit (≥1.19) pour l'édition interactive.")
 
         if st.button("↺ Réinitialiser le planning"):
@@ -364,7 +364,7 @@ def render_gantt() -> None:
 
     # ── Graphiques latéraux
     with col_charts:
-        st.markdown(section_title("👥 Charge par ressource", "#a855f7"), unsafe_allow_html=True)
+        st.markdown(section_title("👥 Charge par ressource", "#7d5a8a"), unsafe_allow_html=True)
 
         res_names  = list(RESOURCES.keys())
         res_days   = [workload.get(r, 0) for r in res_names]
@@ -381,43 +381,43 @@ def render_gantt() -> None:
         ))
         fig_wl.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="DM Sans", color="#64748b"),
+            font=dict(family="Lora, Georgia, serif", color="#9c8b6e"),
             height=200, margin=dict(l=10, r=10, t=10, b=55),
-            xaxis=dict(gridcolor="#1a2236", linecolor="#1a2236",
+            xaxis=dict(gridcolor="#26200f", linecolor="#26200f",
                        tickangle=-15, tickfont=dict(size=9.5)),
-            yaxis=dict(gridcolor="#1a2236", linecolor="#1a2236", title="Jours"),
+            yaxis=dict(gridcolor="#26200f", linecolor="#26200f", title="Jours"),
             showlegend=False,
         )
-        st.plotly_chart(fig_wl, use_container_width=True)
+        st.plotly_chart(fig_wl, width="stretch")
 
-        st.markdown(section_title("💰 Budget par ressource", "#f97316"), unsafe_allow_html=True)
+        st.markdown(section_title("💰 Budget par ressource", "#c89b3c"), unsafe_allow_html=True)
 
         fig_cost = go.Figure(go.Pie(
             labels=[f"{r.split()[0]}\n({RESOURCES[r]['type']})" for r in res_names],
             values=res_costs, hole=0.55,
-            marker=dict(colors=res_colors, line=dict(color="#07090e", width=3)),
+            marker=dict(colors=res_colors, line=dict(color="#130f08", width=3)),
             textfont=dict(size=10, color="#f0f4f8"),
             hovertemplate="<b>%{label}</b><br>%{value:,.0f} €<br>%{percent}<extra></extra>",
         ))
         fig_cost.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="DM Sans", color="#64748b"),
+            font=dict(family="Lora, Georgia, serif", color="#9c8b6e"),
             height=200, margin=dict(l=0, r=0, t=10, b=0),
-            legend=dict(font=dict(color="#94a3b8", size=9), orientation="v"),
+            legend=dict(font=dict(color="#b8a48a", size=9), orientation="v"),
         )
-        st.plotly_chart(fig_cost, use_container_width=True)
+        st.plotly_chart(fig_cost, width="stretch")
 
-        st.markdown(section_title("📋 Récapitulatif", "#22c55e"), unsafe_allow_html=True)
+        st.markdown(section_title("📋 Récapitulatif", "#3d7a5c"), unsafe_allow_html=True)
         for r in res_names:
             d   = workload.get(r, 0)
             c   = d * tjms[r]
             pct = round(c / total_cost * 100) if total_cost else 0
             st.markdown(
                 f'<div style="font-size:0.78rem;display:flex;justify-content:space-between;margin-bottom:2px;">'
-                f'<span style="color:#94a3b8;">{r.split()[0]} '
-                f'<span style="color:#3d4f6b;font-size:0.68rem;">({RESOURCES[r]["type"]} · {tjms[r]}€/j)</span></span>'
-                f'<span style="color:#f0f4f8;font-family:Syne,sans-serif;">{fmt_eur(c)}'
-                f'<span style="color:#3d4f6b;font-weight:400;font-family:DM Sans,sans-serif;font-size:0.7rem;"> {pct}%</span></span></div>'
+                f'<span style="color:#b8a48a;">{r.split()[0]} '
+                f'<span style="color:#5c4e36;font-size:0.68rem;">({RESOURCES[r]["type"]} · {tjms[r]}€/j)</span></span>'
+                f'<span style="color:var(--text-primary);font-family:Syne,sans-serif;">{fmt_eur(c)}'
+                f'<span style="color:#5c4e36;font-weight:400;font-family:Lora,Georgia,serif;font-size:0.7rem;"> {pct}%</span></span></div>'
                 f'{progress_bar(pct, RESOURCES[r]["color"], 4)}',
                 unsafe_allow_html=True,
             )

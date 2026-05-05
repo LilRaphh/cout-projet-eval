@@ -19,7 +19,7 @@ def render_ressources(d: dict) -> None:
     )
 
     # ── KPI strip ─────────────────────────────────────────────────────────────
-    st.markdown(section_title("👥 Ressources Humaines", "#a855f7"), unsafe_allow_html=True)
+    st.markdown(section_title("👥 Ressources Humaines", "#7d5a8a"), unsafe_allow_html=True)
 
     c1, c2, c3, c4 = st.columns(4)
 
@@ -28,7 +28,7 @@ def render_ressources(d: dict) -> None:
         st.markdown(kpi_card(
             "Consommation RH totale", f"{rh_rate}%",
             delta_text=f"{fmt_eur(rh_consumed)} / {fmt_eur(rh_budget)}",
-            delta_type=dtype, accent="#a855f7",
+            delta_type=dtype, accent="#7d5a8a",
             pct=rh_rate, sub="Budget ressources humaines",
         ), unsafe_allow_html=True)
 
@@ -49,7 +49,7 @@ def render_ressources(d: dict) -> None:
         st.markdown(kpi_card(
             "Tâches achevées (RH)", str(total_tasks),
             delta_text=f"{round(total_tasks / d['tasks_done'] * 100)}% coverage",
-            delta_type="pos", accent="#14b8a6",
+            delta_type="pos", accent="#2d8a75",
             sub=f"Moy. {round(total_tasks/len(resources),1)} tâches/ressource",
         ), unsafe_allow_html=True)
 
@@ -57,14 +57,14 @@ def render_ressources(d: dict) -> None:
         st.markdown(kpi_card(
             "Efficacité équipe", f"{efficiency:.1f} t/k€",
             delta_text=f"Ressource clé : {most_loaded}",
-            delta_type="neu", accent="#f59e0b",
+            delta_type="neu", accent="#c89b3c",
             sub="Tâches par tranche de 1 000 €",
         ), unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
     # ── Cards par ressource ───────────────────────────────────────────────────
-    st.markdown(section_title("Détail par collaborateur", "#a855f7"), unsafe_allow_html=True)
+    st.markdown(section_title("Détail par collaborateur", "#7d5a8a"), unsafe_allow_html=True)
     cols = st.columns(len(resources))
     for i, (name, r) in enumerate(resources.items()):
         with cols[i]:
@@ -86,12 +86,12 @@ def render_ressources(d: dict) -> None:
     col_a, col_b = st.columns([3, 2])
 
     with col_a:
-        st.markdown(section_title("Budget alloué vs consommé", "#a855f7"), unsafe_allow_html=True)
+        st.markdown(section_title("Budget alloué vs consommé", "#7d5a8a"), unsafe_allow_html=True)
         names    = list(resources.keys())
         budgets  = [r["budget"]   for r in resources.values()]
         consumed = [r["consumed"] for r in resources.values()]
         rates    = [round(c / b * 100) for b, c in zip(budgets, consumed)]
-        bar_colors = ["#22c55e" if r < 85 else "#f59e0b" if r < 95 else "#ef4444" for r in rates]
+        bar_colors = ["#3d7a5c" if r < 85 else "#c89b3c" if r < 95 else "#c0392b" for r in rates]
 
         fig6 = go.Figure()
         fig6.add_trace(go.Bar(
@@ -107,11 +107,11 @@ def render_ressources(d: dict) -> None:
             textfont=dict(color="#f0f4f8", size=11),
         ))
         fig6.update_layout(**PLOTLY_LAYOUT, barmode="overlay", height=300,
-                           legend=dict(orientation="h", y=-0.22, font=dict(color="#64748b")))
-        st.plotly_chart(fig6, use_container_width=True)
+                           legend=dict(orientation="h", y=-0.22, font=dict(color="#9c8b6e")))
+        st.plotly_chart(fig6, width="stretch")
 
     with col_b:
-        st.markdown(section_title("Météo des collaborateurs", "#f59e0b"), unsafe_allow_html=True)
+        st.markdown(section_title("Météo des collaborateurs", "#c89b3c"), unsafe_allow_html=True)
         for name, r in resources.items():
             mood  = r["mood"]
             bar_w = mood / 5 * 100
@@ -119,13 +119,13 @@ def render_ressources(d: dict) -> None:
             st.markdown(f"""
             <div style="margin-bottom:0.9rem;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-size:0.82rem;">
-                    <span style="color:#94a3b8;">{name}</span>
+                    <span style="color:#b8a48a;">{name}</span>
                     <span style="font-size:1rem;">{MOOD_EMOJI[mood]}</span>
                 </div>
                 {progress_bar(bar_w, bar_c, 6)}
                 <div style="display:flex; justify-content:space-between; font-size:0.68rem; margin-top:2px;">
                     <span style="color:{bar_c};">{MOOD_LABEL[mood]}</span>
-                    <span style="color:#3d4f6b;">{r['tasks']} tâches</span>
+                    <span style="color:#5c4e36;">{r['tasks']} tâches</span>
                 </div>
             </div>
             """, unsafe_allow_html=True)
@@ -134,37 +134,37 @@ def render_ressources(d: dict) -> None:
     col_c, col_d = st.columns([2, 1])
 
     with col_c:
-        st.markdown(section_title("Tâches achevées & coût moyen par ressource", "#14b8a6"), unsafe_allow_html=True)
+        st.markdown(section_title("Tâches achevées & coût moyen par ressource", "#2d8a75"), unsafe_allow_html=True)
         names_r = list(resources.keys())
         tasks_r = [r["tasks"]    for r in resources.values()]
-        costs_r = [r["consumed"] / r["tasks"] for r in resources.values()]
+        costs_r = [r["consumed"] / r["tasks"] if r["tasks"] else 0 for r in resources.values()]
 
         fig7 = make_subplots(specs=[[{"secondary_y": True}]])
         fig7.add_trace(go.Bar(
             name="Tâches achevées", x=names_r, y=tasks_r,
-            marker_color="#3b82f6", opacity=0.85,
+            marker_color="#4a6fa5", opacity=0.85,
         ), secondary_y=False)
         fig7.add_trace(go.Scatter(
             name="Coût moyen/tâche (€)", x=names_r, y=costs_r,
             mode="lines+markers",
-            line=dict(color="#f59e0b", width=2.5),
-            marker=dict(size=9, color="#f59e0b", line=dict(color="#07090e", width=2)),
+            line=dict(color="#c89b3c", width=2.5),
+            marker=dict(size=9, color="#c89b3c", line=dict(color="#130f08", width=2)),
         ), secondary_y=True)
         fig7.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="DM Sans", color="#64748b"),
+            font=dict(family="Lora, Georgia, serif", color="#9c8b6e"),
             height=280, margin=dict(l=10, r=70, t=20, b=10),
-            legend=dict(orientation="h", y=-0.28, font=dict(color="#64748b")),
+            legend=dict(orientation="h", y=-0.28, font=dict(color="#9c8b6e")),
         )
-        fig7.update_yaxes(gridcolor="#1a2236", linecolor="#1a2236", secondary_y=False)
+        fig7.update_yaxes(gridcolor="#26200f", linecolor="#26200f", secondary_y=False)
         fig7.update_yaxes(
-            gridcolor="#1a2236", linecolor="#1a2236", secondary_y=True,
-            title_text="€/tâche", title_font=dict(color="#f59e0b", size=11),
+            gridcolor="#26200f", linecolor="#26200f", secondary_y=True,
+            title_text="€/tâche", title_font=dict(color="#c89b3c", size=11),
         )
-        st.plotly_chart(fig7, use_container_width=True)
+        st.plotly_chart(fig7, width="stretch")
 
     with col_d:
-        st.markdown(section_title("Synthèse RH", "#a855f7"), unsafe_allow_html=True)
+        st.markdown(section_title("Synthèse RH", "#7d5a8a"), unsafe_allow_html=True)
         st.markdown(
             stat_row("Budget RH total", fmt_eur(rh_budget)) +
             stat_row("Consommé RH", fmt_eur(rh_consumed)) +

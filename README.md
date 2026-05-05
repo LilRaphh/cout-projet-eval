@@ -1,6 +1,6 @@
-# Dashboard Amazon
+# Dashboard BookOne
 
-Application de tableau de bord Python pour visualiser des données de phases, tâches, ressources, budget et risques.
+Application de tableau de bord Python pour visualiser des données de phases, tâches, ressources, budget et risques du projet BookOne.
 
 ## Installation
 
@@ -20,7 +20,7 @@ pip install -r requirements.txt
 3. Lance l'application :
 
 ```bash
-python dashboard_amazon.py
+python dashboard_bookone.py
 ```
 
 ## Publication sur GitHub

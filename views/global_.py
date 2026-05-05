@@ -58,7 +58,7 @@ def render_global() -> None:
     g = _global_stats()
 
     # ── KPI strip ────────────────────────────────────────────────────────────
-    st.markdown(section_title("📊 Synthèse Projet", "#f97316"), unsafe_allow_html=True)
+    st.markdown(section_title("📊 Synthèse Projet", "#c89b3c"), unsafe_allow_html=True)
 
     c1, c2, c3, c4, c5 = st.columns(5)
 
@@ -68,7 +68,7 @@ def render_global() -> None:
             "Budget consommé", fmt_eur(g["total_real"]),
             delta_text=f"{'⚠️ Dépassement' if over else '✅ Économie'} {fmt_eur(abs(g['savings']))}",
             delta_type="neg" if over else "pos",
-            accent="#f97316",
+            accent="#c89b3c",
             pct=g["pct_budget"],
             sub=f"{g['pct_budget']}% du budget total",
         ), unsafe_allow_html=True)
@@ -78,7 +78,7 @@ def render_global() -> None:
             "Tâches réalisées", f"{g['total_done']}/{g['total_planned']}",
             delta_text=f"{g['pct_tasks']}% de complétion",
             delta_type="pos" if g["pct_tasks"] >= 75 else "neg",
-            accent="#3b82f6",
+            accent="#4a6fa5",
             pct=g["pct_tasks"],
             sub=f"{g['total_planned'] - g['total_done']} tâches restantes",
         ), unsafe_allow_html=True)
@@ -88,7 +88,7 @@ def render_global() -> None:
             "Taux de ponctualité", f"{g['pct_on_time']}%",
             delta_text=f"{g['total_on_time']} tâches dans les délais",
             delta_type="pos" if g["pct_on_time"] >= 85 else "neu",
-            accent="#22c55e",
+            accent="#3d7a5c",
             pct=g["pct_on_time"],
             sub=f"{g['total_done'] - g['total_on_time']} tâches en retard",
         ), unsafe_allow_html=True)
@@ -99,13 +99,13 @@ def render_global() -> None:
             "Consommation RH", f"{rh_rate}%",
             delta_text=f"{fmt_eur(g['rh_consumed'])} / {fmt_eur(g['rh_budget'])}",
             delta_type="neg" if rh_rate > 95 else ("pos" if rh_rate < 85 else "neu"),
-            accent="#a855f7",
+            accent="#7d5a8a",
             pct=rh_rate,
             sub=f"Coûts non planifiés : {fmt_eur(g['total_unplanned'])}",
         ), unsafe_allow_html=True)
 
     with c5:
-        hcolor = "#22c55e" if g["health"] >= 80 else ("#f59e0b" if g["health"] >= 65 else "#ef4444")
+        hcolor = "#3d7a5c" if g["health"] >= 80 else ("#c89b3c" if g["health"] >= 65 else "#c0392b")
         hlabel = "Excellent" if g["health"] >= 85 else ("Bon" if g["health"] >= 70 else "À risque")
         st.markdown(kpi_card(
             "Score de santé", f"{g['health']}/100",
@@ -122,7 +122,7 @@ def render_global() -> None:
     col_gantt, col_health = st.columns([3, 1])
 
     with col_gantt:
-        st.markdown(section_title("📅 Timeline du projet", "#3b82f6"), unsafe_allow_html=True)
+        st.markdown(section_title("📅 Timeline du projet", "#4a6fa5"), unsafe_allow_html=True)
         rows = []
         for name, d in PHASES.items():
             rows.append({
@@ -146,20 +146,20 @@ def render_global() -> None:
         )
         fig_gantt.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="DM Sans", color="#64748b"),
+            font=dict(family="Lora, Georgia, serif", color="#9c8b6e"),
             height=200,
             margin=dict(l=10, r=10, t=10, b=10),
             showlegend=False,
-            xaxis=dict(gridcolor="#1a2236", linecolor="#1a2236"),
-            yaxis=dict(gridcolor="#1a2236", linecolor="#1a2236", autorange="reversed"),
+            xaxis=dict(gridcolor="#26200f", linecolor="#26200f"),
+            yaxis=dict(gridcolor="#26200f", linecolor="#26200f", autorange="reversed"),
         )
-        st.plotly_chart(fig_gantt, use_container_width=True)
+        st.plotly_chart(fig_gantt, width="stretch")
 
     with col_health:
-        st.markdown(section_title("🏥 Santé par phase", "#22c55e"), unsafe_allow_html=True)
+        st.markdown(section_title("🏥 Santé par phase", "#3d7a5c"), unsafe_allow_html=True)
         for name, d in PHASES.items():
             score = _health_score(d)
-            color = "#22c55e" if score >= 80 else ("#f59e0b" if score >= 65 else "#ef4444")
+            color = "#3d7a5c" if score >= 80 else ("#c89b3c" if score >= 65 else "#c0392b")
             short = name.split("–")[1].strip() if "–" in name else name
             st.markdown(f"""
             <div class="phase-row">
@@ -175,7 +175,7 @@ def render_global() -> None:
     col_a, col_b = st.columns(2)
 
     with col_a:
-        st.markdown(section_title("💰 Budget prévu vs réel par phase", "#f97316"), unsafe_allow_html=True)
+        st.markdown(section_title("💰 Budget prévu vs réel par phase", "#c89b3c"), unsafe_allow_html=True)
         phase_names  = list(PHASES.keys())
         short_names  = [n.split("–")[1].strip() if "–" in n else n for n in phase_names]
         budgets      = [PHASES[n]["budget_total"] for n in phase_names]
@@ -190,7 +190,7 @@ def render_global() -> None:
             marker_line_width=1,
             text=[fmt_eur(v) for v in budgets],
             textposition="outside",
-            textfont=dict(size=10, color="#64748b"),
+            textfont=dict(size=10, color="#9c8b6e"),
         ))
         fig_budget.add_trace(go.Bar(
             name="Coût réel", x=short_names, y=reals,
@@ -202,12 +202,12 @@ def render_global() -> None:
         ))
         fig_budget.update_layout(
             **PLOTLY_LAYOUT, barmode="overlay", height=280,
-            legend=dict(orientation="h", y=-0.22, font=dict(color="#64748b")),
+            legend=dict(orientation="h", y=-0.22, font=dict(color="#9c8b6e")),
         )
-        st.plotly_chart(fig_budget, use_container_width=True)
+        st.plotly_chart(fig_budget, width="stretch")
 
     with col_b:
-        st.markdown(section_title("📊 Avancement par phase", "#3b82f6"), unsafe_allow_html=True)
+        st.markdown(section_title("📊 Avancement par phase", "#4a6fa5"), unsafe_allow_html=True)
         fig_tasks = go.Figure()
         for name in phase_names:
             d = PHASES[name]
@@ -239,22 +239,22 @@ def render_global() -> None:
             **PLOTLY_LAYOUT, barmode="stack", height=280, showlegend=False,
         )
         fig_tasks.update_xaxes(range=[0, 110], ticksuffix="%")
-        st.plotly_chart(fig_tasks, use_container_width=True)
+        st.plotly_chart(fig_tasks, width="stretch")
 
     # ── Risques + Ressources globaux ──────────────────────────────────────────
     col_c, col_d = st.columns([1, 2])
 
     with col_c:
-        st.markdown(section_title("⚠️ Risques consolidés", "#ef4444"), unsafe_allow_html=True)
+        st.markdown(section_title("⚠️ Risques consolidés", "#c0392b"), unsafe_allow_html=True)
         all_risks = {
             "Critiques": sum(1 for d in PHASES.values() for r in d["risks"] if r[1] == "high"),
             "Modérés":   sum(1 for d in PHASES.values() for r in d["risks"] if r[1] == "med"),
             "Faibles":   sum(1 for d in PHASES.values() for r in d["risks"] if r[1] == "low"),
         }
         total_risks = sum(all_risks.values())
-        colors_risk = {"Critiques": "#ef4444", "Modérés": "#f59e0b", "Faibles": "#22c55e"}
+        colors_risk = {"Critiques": "#c0392b", "Modérés": "#c89b3c", "Faibles": "#3d7a5c"}
         st.markdown(f"""
-        <div style="font-size:0.75rem; color:#64748b; margin-bottom:0.8rem;">
+        <div style="font-size:0.75rem; color:#9c8b6e; margin-bottom:0.8rem;">
             {total_risks} risques identifiés sur l'ensemble du projet
         </div>""", unsafe_allow_html=True)
         for label, count in all_risks.items():
@@ -263,14 +263,14 @@ def render_global() -> None:
             st.markdown(f"""
             <div style="margin-bottom:0.8rem;">
                 <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
-                    <span style="color:#94a3b8;">{label}</span>
-                    <span style="color:#f0f4f8; font-weight:600; font-family:'Syne',sans-serif;">{count}</span>
+                    <span style="color:#b8a48a;">{label}</span>
+                    <span style="color:var(--text-primary); font-weight:600; font-family:'Playfair Display',Georgia,serif;">{count}</span>
                 </div>
                 {progress_bar(pct, col, 5)}
             </div>
             """, unsafe_allow_html=True)
 
-        st.markdown(section_title("💡 Indicateurs clés", "#a855f7"), unsafe_allow_html=True)
+        st.markdown(section_title("💡 Indicateurs clés", "#7d5a8a"), unsafe_allow_html=True)
         avg_cost_per_task = round(
             sum(d["real_cost"] for d in PHASES.values()) /
             sum(d["tasks_done"] for d in PHASES.values())
@@ -279,16 +279,16 @@ def render_global() -> None:
             stat_row("Coût moyen / tâche", fmt_eur(avg_cost_per_task)) +
             stat_row("Coûts non planifiés", fmt_eur(g["total_unplanned"])) +
             stat_row("Économies réalisées", fmt_eur(g["savings"])) +
-            stat_row("Durée projet", "9 mois"),
+            stat_row("Durée projet", "6 mois"),
             unsafe_allow_html=True,
         )
 
     with col_d:
-        st.markdown(section_title("👥 Consommation RH par phase", "#a855f7"), unsafe_allow_html=True)
+        st.markdown(section_title("👥 Consommation RH par phase", "#7d5a8a"), unsafe_allow_html=True)
         resource_names = list(next(iter(PHASES.values()))["resources"].keys())
         short_r = [r.replace("Chef de Projet", "CDP") for r in resource_names]
         phase_short = [n.split("–")[1].strip() if "–" in n else n for n in PHASES.keys()]
-        rh_colors = ["#3b82f6", "#22c55e", "#a855f7", "#f59e0b", "#14b8a6"]
+        rh_colors = ["#4a6fa5", "#3d7a5c", "#7d5a8a", "#c89b3c", "#2d8a75"]
 
         fig_rh = go.Figure()
         for i, res in enumerate(resource_names):
@@ -302,12 +302,12 @@ def render_global() -> None:
             ))
         fig_rh.update_layout(
             **PLOTLY_LAYOUT, barmode="stack", height=280,
-            legend=dict(orientation="h", y=-0.25, font=dict(color="#64748b"), traceorder="normal"),
+            legend=dict(orientation="h", y=-0.25, font=dict(color="#9c8b6e"), traceorder="normal"),
         )
-        st.plotly_chart(fig_rh, use_container_width=True)
+        st.plotly_chart(fig_rh, width="stretch")
 
     # ── Radar multi-phase ─────────────────────────────────────────────────────
-    st.markdown(section_title("🕸️ Radar de performance multi-phase", "#14b8a6"), unsafe_allow_html=True)
+    st.markdown(section_title("🕸️ Radar de performance multi-phase", "#2d8a75"), unsafe_allow_html=True)
     categories = ["Efficacité\nbudgétaire", "Taux de\ncomplétion", "Ponctualité", "Maîtrise\ndes risques", "Performance\nRH"]
 
     fig_radar = go.Figure()
@@ -336,13 +336,13 @@ def render_global() -> None:
         paper_bgcolor="rgba(0,0,0,0)",
         polar=dict(
             bgcolor="rgba(0,0,0,0)",
-            radialaxis=dict(visible=True, range=[0, 100], gridcolor="#1a2236", tickcolor="#64748b", tickfont=dict(size=9, color="#64748b")),
-            angularaxis=dict(gridcolor="#1a2236", linecolor="#1a2236"),
+            radialaxis=dict(visible=True, range=[0, 100], gridcolor="#26200f", tickcolor="#9c8b6e", tickfont=dict(size=9, color="#9c8b6e")),
+            angularaxis=dict(gridcolor="#26200f", linecolor="#26200f"),
         ),
-        font=dict(family="DM Sans", color="#64748b"),
+        font=dict(family="Lora, Georgia, serif", color="#9c8b6e"),
         height=380,
         margin=dict(l=60, r=60, t=20, b=20),
-        legend=dict(orientation="h", y=-0.08, font=dict(color="#94a3b8")),
+        legend=dict(orientation="h", y=-0.08, font=dict(color="#b8a48a")),
         showlegend=True,
     )
-    st.plotly_chart(fig_radar, use_container_width=True)
+    st.plotly_chart(fig_radar, width="stretch")
